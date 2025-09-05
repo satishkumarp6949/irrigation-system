@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irrig8Shop • Products</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- AOS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ---------- THEME ---------- */
+    :root {
+      --green: #2f8f2f;
+      --dark: #133313;
+    }
+     :root {
+            --primary: #2E7D32;
+            --secondary: #FFA000;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --accent: #8BC34A;
+        }
+        
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--dark);
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; }
+
+    .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 50vh;
+      background: url("images/pro.jpg") center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+/* Make sure hero sits below navbar */
+.hero {
+  margin-top: 70px; /* adjust depending on navbar height */
+}
+
+/* Add clear separation between hero and filter bar */
+#filterBar {
+  margin-top: -20px; /* reduce overlap if hero has extra bottom space */
+  position: relative;
+  z-index: 5; /* keeps it above hero overlay */
+}
+
+    /* ---------- FILTER BAR ---------- */
+    #filterBar {
+      margin-top: -30px;        /* pulls bar into hero */
+    }
+    .filter-btn {
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* ---------- PRODUCT CARDS ---------- */
+    .card img { height: 200px; object-fit: cover; }
+    .btn-green {
+      background: var(--green); color: #fff;
+    }
+    .btn-green:hover { background: #237523; color: #fff; }
+
+    /* ---------- PAGINATION ---------- */
+    .page-link { color: var(--green); }
+    .page-link:hover,
+    .page-item.active .page-link { background: var(--green); color: #fff; border-color: var(--green); }
+
+  footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+         
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+    /* ---------- MEDIA ≤ 450 px ---------- */
+    @media (max-width: 450px) {
+      .hero { min-height: 40vh; background-position: 60% center; }
+      .hero h1 { font-size: 1.8rem; }
+      .card img { height: 150px; }
+      #filterBar .btn { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+       .navbar-brand {
+                font-size: 1.2rem;
+            }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IrriFlow Solutions</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+  <!-- ========= HERO ========= -->
+  <header class="hero">
+    <div class="hero-content" data-aos="zoom-in">
+      <h1>Our Products</h1>
+      <p class="lead">Premium irrigation tools for every farm & garden</p>
+    </div>
+  </header>
+
+  <!-- ========= FILTER BAR ========= -->
+  <section id="filterBar" class="py-3 bg-light">
+    <div class="container text-center">
+      <div class="btn-group" role="group" aria-label="Filter products">
+        <button class="btn btn-outline-success filter-btn active" data-filter="all">All</button>
+        <button class="btn btn-outline-success filter-btn" data-filter="drip">Drip Kits</button>
+        <button class="btn btn-outline-success filter-btn" data-filter="pump">Pumps</button>
+        <button class="btn btn-outline-success filter-btn" data-filter="sprinkler">Sprinklers</button>
+        <button class="btn btn-outline-success filter-btn" data-filter="fertilizer">Fertilizers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= PRODUCTS GRID ========= -->
+  <section id="products" class="py-5">
+    <div class="container">
+      <div class="row g-4" id="productGrid">
+        <!-- product card sample -->
+        <div class="col-md-4" data-category="drip" data-aos="fade-up">
+          <div class="card shadow h-100">
+            <img src="images/drip kit.jpg" class="card-img-top" alt="Drip Kit">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Complete Drip Kit</h5>
+              <p class="card-text small-flex">Efficient water delivery directly to the root zone.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$149</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate / varied cards (11 more) -->
+        <div class="col-md-4" data-category="pump" data-aos="fade-up" data-aos-delay="100">
+          <div class="card shadow h-100">
+            <img src="images/solor.webp" class="card-img-top" alt="Solar Pump">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Solar Water Pump 2HP</h5>
+              <p class="card-text">Powerful, eco-friendly pumping for remote fields.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$1,299</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-category="sprinkler" data-aos="fade-up" data-aos-delay="200">
+          <div class="card shadow h-100">
+            <img src="images/sprinkler.jpg" class="card-img-top" alt="Sprinkler Set">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">360° Sprinkler Set</h5>
+              <p class="card-text">Uniform coverage up to 25 m radius.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$79</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-category="fertilizer" data-aos="fade-up">
+          <div class="card shadow h-100">
+            <img src="images/fertlizer.jpg" class="card-img-top" alt="Fertilizer Tank">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Inline Fertilizer Tank</h5>
+              <p class="card-text">Feed your crops while you irrigate.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$235</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-category="pump" data-aos="fade-up">
+          <div class="card shadow h-100">
+            <img src="images/deisle.jpg" class="card-img-top" alt="Diesel Pump">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Diesel Surface Pump 5HP</h5>
+              <p class="card-text">Reliable power where electricity is unavailable.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$779</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-category="drip" data-aos="fade-up">
+          <div class="card shadow h-100">
+            <img src="images/roller.avif" class="card-img-top" alt="Micro Tubing">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Micro-tube Roll 100 m</h5>
+              <p class="card-text">High-quality UV-resistant tubing.</p>
+              <div class="mt-auto">
+                <span class="fw-bold">$29</span>
+                <button class="btn btn-green w-100 mt-2">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (More cards could be added the same way) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= PAGINATION (static mock-up) ========= -->
+  <nav aria-label="Product pagination">
+    <ul class="pagination justify-content-center pb-5">
+      <li class="page-item disabled"><span class="page-link">Prev</span></li>
+      <li class="page-item active"><span class="page-link">1</span></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+  </nav>
+
+  <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4 class="mb-4">IrriFlow Solutions</h4>
+                    <p>Providing innovative irrigation and water management solutions for modern farmers. We help maximize crop yields while conserving water resources.</p>
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#services">Services</a>
+                        <a href="#products">Products</a>
+                        <a href="#testimonials">Testimonials</a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="mb-3">Services</h5>
+                    <div class="footer-links">
+                        <a href="#">System Design</a>
+                        <a href="#">Installation</a>
+                        <a href="#">Maintenance</a>
+                        <a href="#">Consultations</a>
+                        <a href="#">Water Audits</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p>Subscribe to receive irrigation tips and exclusive offers.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 IrriFlow Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    /* ---------- AOS ---------- */
+    AOS.init({ duration: 800, once: true });
+
+    /* ---------- SIMPLE FILTERING ---------- */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#productGrid > div');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // btn UI
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display =
+            filter === 'all' || card.dataset.category === filter ? '' : 'none';
+        });
+        AOS.refresh(); // re-calculate positions after hiding elements
+      });
+    });
+  </script>
+</body>
+</html>

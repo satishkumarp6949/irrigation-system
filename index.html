@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation & Water Management Experts</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #FFA000;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --accent: #8BC34A;
+        }
+        html,body{
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/main.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 12px 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .feature-box {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            transition: transform 0.3s;
+            background-color: white;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-section {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .services-section {
+            padding: 100px 0;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .testimonial-section {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            padding: 100px 0;
+            color: white;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            color: var(--dark);
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        
+        .cta-section {
+            padding: 80px 0;
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        #products .card-img-top {
+  height: 200px;       /* Set fixed height for all product images */
+  object-fit: cover;   /* Ensures the image fills without distortion */
+}
+
+        /* Media queries for 450px */
+        @media (max-width: 450px) {
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.75rem;
+            }
+            h3 {
+                font-size: 1.5rem;
+            }
+            .hero-section {
+                height: 80vh;
+            }
+            .hero-content {
+                padding: 10px;
+            }
+            .section-padding {
+                padding: 50px 0;
+            }
+            .about-section, .services-section, .testimonial-section, .cta-section {
+                padding: 50px 0;
+            }
+            .feature-box, .service-card {
+                margin-bottom: 20px;
+            }
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            .btn-primary {
+                padding: 10px 20px;
+            }
+            .feature-icon {
+                font-size: 36px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IrriFlow Solutions</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1 class="display-3 mb-4" data-aos="fade-up" data-aos-duration="1000">Smart Irrigation Solutions for Modern Farmers</h1>
+            <p class="lead mb-5" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">Maximize your crop yield with our cutting-edge water management systems designed for sustainable farming</p>
+            <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+                <a href="#services" class="btn btn-primary btn-lg me-3">Our Services</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0" data-aos="fade-up">
+                    <div class="feature-box text-center">
+                        <i class="fas fa-tint feature-icon"></i>
+                        <h3>Water Conservation</h3>
+                        <p>Our smart systems reduce water wastage by up to 60%, ensuring sustainable farming practices.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-box text-center">
+                        <i class="fas fa-leaf feature-icon"></i>
+                        <h3>Increased Yield</h3>
+                        <p>Optimize water distribution to increase your harvest quality and quantity.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-box text-center">
+                        <i class="fas fa-mobile-alt feature-icon"></i>
+                        <h3>Smart Controls</h3>
+                        <p>Monitor and control your irrigation systems remotely through our mobile app.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <img src="images/indian_irrigation.jpg" alt="Farmer with irrigation system" class="img-fluid about-img">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="mb-4">About IrriFlow Solutions</h2>
+                    <p class="lead">Empowering farmers with sustainable water management since 1995.</p>
+                    <p>At IrriFlow Solutions, we understand that water is the most precious resource for any farming operation. Our team of agricultural engineers and water management experts work together to provide customized irrigation solutions that conserve water while maximizing crop yields.</p>
+                    <p>We take pride in helping farmers transition to modern, efficient irrigation practices that are both environmentally responsible and economically beneficial.</p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2>Our Services</h2>
+                <p class="lead">Comprehensive irrigation and water management solutions for your farm</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="service-card">
+                        <img src="images/design.png" alt="Irrigation System Design" class="img-fluid service-img w-100">
+                        <div class="p-4">
+                            <h3>System Design</h3>
+                            <p>Custom irrigation system design based on your land topography, soil type, and crop requirements.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <img src="images/installation.jpg" alt="Installation Services" class="img-fluid service-img w-100">
+                        <div class="p-4">
+                            <h3>Installation</h3>
+                            <p>Professional installation of drip irrigation, sprinklers, center pivot systems, and smart controllers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <img src="images/mains.jpg" alt="Maintenance Services" class="img-fluid service-img w-100">
+                        <div class="p-4">
+                            <h3>Maintenance</h3>
+                            <p>Regular system check-ups, repairs, and optimization services to ensure peak performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-5 bg-light" id="products">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2>Our Products</h2>
+                <p class="lead">Quality irrigation equipment for all farming needs</p>
+            </div>
+            <div class="row">
+                <div class="col-6 col-md-3 mb-4" data-aos="fade-up">
+                    <div class="card h-100">
+                        <img src="images/deip.jpg" class="card-img-top" alt="Drip Irrigation">
+                        <div class="card-body">
+                            <h5 class="card-title">Drip Systems</h5>
+                            <p class="card-text">Water-efficient drip irrigation kits for all farm sizes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100">
+                        <img src="images/spronkler.jpg" class="card-img-top" alt="Sprinklers">
+                        <div class="card-body">
+                            <h5 class="card-title">Sprinklers</h5>
+                            <p class="card-text">Advanced sprinkler systems with adjustable coverage patterns.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100">
+                        <img src="images/smart-irrigation-phone.jpg" class="card-img-top" alt="Smart Controllers">
+                        <div class="card-body">
+                            <h5 class="card-title">Smart Controllers</h5>
+                            <p class="card-text">WiFi-enabled controllers with weather adaptation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card h-100">
+                        <img src="images/water.webp" class="card-img-top" alt="Water Pumps">
+                        <div class="card-body">
+                            <h5 class="card-title">Water Pumps</h5>
+                            <p class="card-text">Energy-efficient pumps for various water sources.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section" id="testimonials">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2>What Our Clients Say</h2>
+                <p class="lead">Hear from farmers who have transformed their operations with our solutions</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Farmer" class="testimonial-img me-3">
+                            <div>
+                                <h5 class="mb-0">John Thompson</h5>
+                                <small class="text-muted">Wheat Farmer, Kansas</small>
+                            </div>
+                        </div>
+                        <p>"Since installing IrriFlow's smart drip system, we've reduced our water usage by 45% while increasing our yield by 20%. The return on investment has been incredible."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Miller" class="testimonial-img me-3">
+                            <div>
+                                <h5 class="mb-0">Sarah Miller</h5>
+                                <small class="text-muted">Vineyard Owner, California</small>
+                            </div>
+                        </div>
+                        <p>"The customer service at IrriFlow is outstanding. They designed a custom solution for our vineyard that has improved our grape quality significantly. Worth every penny."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Robert Johnson" class="testimonial-img me-3">
+                            <div>
+                                <h5 class="mb-0">Robert Johnson</h5>
+                                <small class="text-muted">Corn Grower, Iowa</small>
+                            </div>
+                        </div>
+                        <p>"Being able to control my irrigation system from my phone has been a game-changer. I can respond to weather changes immediately, even when I'm not on the farm."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center" data-aos="zoom-in">
+            <h2 class="mb-4">Ready to Optimize Your Farm's Water Usage?</h2>
+            <p class="lead mb-5">Schedule a free consultation with our irrigation experts today!</p>
+            <a href="#contact" class="btn btn-light btn-lg">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h2 class="mb-4">Contact Us</h2>
+                    <p class="mb-5">Have questions or ready to start your irrigation project? Reach out to our team of experts.</p>
+                    <div class="contact-info mb-4">
+                        <p><i class="fas fa-map-marker-alt"></i> 1234 Farm Road, Greenville, CA 95432</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@irriflow-solutions.com</p>
+                        <p><i class="fas fa-clock"></i> Monday-Friday: 8am-5pm, Saturday: 9am-2pm</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="bg-light p-4 rounded">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Your Name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Your Email">
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Your Phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4 class="mb-4">IrriFlow Solutions</h4>
+                    <p>Providing innovative irrigation and water management solutions for modern farmers. We help maximize crop yields while conserving water resources.</p>
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#services">Services</a>
+                        <a href="#products">Products</a>
+                        <a href="#testimonials">Testimonials</a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="mb-3">Services</h5>
+                    <div class="footer-links">
+                        <a href="#">System Design</a>
+                        <a href="#">Installation</a>
+                        <a href="#">Maintenance</a>
+                        <a href="#">Consultations</a>
+                        <a href="#">Water Audits</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p>Subscribe to receive irrigation tips and exclusive offers.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 IrriFlow Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70, // Adjust for navbar height
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Navbar change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
